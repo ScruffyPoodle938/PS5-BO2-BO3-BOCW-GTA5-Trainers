@@ -34,6 +34,22 @@ Use them offline, in single-player, or in a private lobby only. Do not use them 
 | Black Ops Cold War | PPSA02050 v01.042.000 | [BOCW/](BOCW/) | 8762 |
 | GTA V | PPSA01721 | [GTA5/](GTA5/) | 8755 |
 
+## Screenshots
+
+These are the real trainer pages, captured from the shipped `index.html` while each server was talking to a local mock of ps5debug.
+
+| Black Ops II | Black Ops III |
+| --- | --- |
+| ![Black Ops II trainer connected in Zombies](assets/screenshots/bo2.png) | ![Black Ops III trainer connected with Player1 in match](assets/screenshots/bo3.png) |
+| BO2 web UI, connected in Zombies | BO3 web UI, connected with live points |
+
+| Black Ops Cold War | GTA V |
+| --- | --- |
+| ![Black Ops Cold War Zombies trainer connected](assets/screenshots/bocw.png) | ![GTA V trainer connected in Story Mode](assets/screenshots/gta5.png) |
+| BOCW web UI, connected in offline Zombies | GTA V web UI, connected with the player located |
+
+Full-page captures: [BO2](assets/screenshots/bo2-full.png), [BO3](assets/screenshots/bo3-full.png), [BOCW](assets/screenshots/bocw-full.png), [GTA V](assets/screenshots/gta5-full.png).
+
 ## Requirements
 
 - Jailbroken PS5 on firmware 14.42

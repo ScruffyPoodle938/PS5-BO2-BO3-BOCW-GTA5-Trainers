@@ -1,5 +1,7 @@
 # Black Ops II (PPSA34502) Web Trainer
 
+![Black Ops II trainer web UI](../assets/screenshots/bo2.png)
+
 PC web trainer for Black Ops II on a jailbroken PS5. Talks to ps5debug-NG on TCP port 744 and serves the control page on port 8760.
 
 Title ID: **PPSA34502**  

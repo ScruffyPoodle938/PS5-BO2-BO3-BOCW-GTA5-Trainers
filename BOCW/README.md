@@ -1,5 +1,7 @@
 # Black Ops Cold War (PPSA02050) Zombies Web Trainer
 
+![Black Ops Cold War trainer web UI](../assets/screenshots/bocw.png)
+
 PC web trainer for Call of Duty: Black Ops Cold War Zombies on a jailbroken PS5. Talks to ps5debug-NG on TCP port 744 and serves the control page on port 8762.
 
 Title ID: **PPSA02050**  

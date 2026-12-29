@@ -1,5 +1,7 @@
 # GTA V (PPSA01721) Web Trainer
 
+![GTA V trainer web UI](../assets/screenshots/gta5.png)
+
 PC web trainer for Grand Theft Auto V on a jailbroken PS5, firmware 14.42. Talks to ps5debug-NG on TCP port 744 and serves the control page on port 8755.
 
 Title ID: **PPSA01721**  

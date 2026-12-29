@@ -1,5 +1,7 @@
 # Black Ops III (CUSA02624 01.33) Web Trainer
 
+![Black Ops III trainer web UI](../assets/screenshots/bo3.png)
+
 PC web trainer for Black Ops III on a jailbroken PS5. Talks to ps5debug-NG on TCP port 744 and serves the control page on port 8761.
 
 Title ID: **CUSA02624**  

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BO2 (PPSA34502) Web Trainer</title>
+<style>
+:root{--acc:#38bdf8;--acc-rgb:56,189,248}
+:root{--bg:#080c14;--card:#111827;--card2:#0d1422;--line:rgba(255,255,255,0.08);--line2:rgba(255,255,255,0.14);--txt:#e8eef7;--mut:#8b98ab;--acc:#10b981;--acc-rgb:16,185,129;--red:#ef4444;--mono:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(1100px 420px at 12% -8%,rgba(var(--acc-rgb),0.20),transparent 62%),radial-gradient(800px 380px at 100% 0%,rgba(var(--acc-rgb),0.07),transparent 60%),var(--bg);color:var(--txt);font-family:"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:14px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 40px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,0.045),rgba(255,255,255,0.015));border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,0.35)}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto}
+.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(var(--acc-rgb),0.35),rgba(var(--acc-rgb),0.08));border:1px solid rgba(var(--acc-rgb),0.45);color:var(--acc);box-shadow:0 0 24px rgba(var(--acc-rgb),0.25)}
+.logo svg{width:24px;height:24px}
+h1{margin:0;font-size:21px;letter-spacing:1.6px;font-weight:800}
+h1 span{color:var(--acc)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.badge{font-size:11px;font-weight:700;letter-spacing:.6px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid var(--line);color:#b8c3d3;text-transform:uppercase}
+.badge.acc{color:var(--acc);border-color:rgba(var(--acc-rgb),0.4);background:rgba(var(--acc-rgb),0.10)}
+.conn-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.field{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:0 10px;height:38px}
+.field label{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.field input{background:transparent;border:0;outline:0;color:var(--txt);font-family:var(--mono);font-size:13px;padding:0;margin:0;width:120px}
+.field.small input{width:52px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;font-weight:700;font-size:12.5px;letter-spacing:.4px;border:1px solid rgba(239,68,68,0.4);background:rgba(239,68,68,0.10);color:#fca5a5;white-space:nowrap}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,0.6)}
+.pill.live,.pill.zm,.pill.mp,.pill.menu{border-color:rgba(var(--acc-rgb),0.5);background:rgba(var(--acc-rgb),0.12);color:var(--acc)}
+.pill.live .dot,.pill.zm .dot,.pill.mp .dot,.pill.menu .dot{background:var(--acc);animation:pulse 1.8s infinite}
+.pill.menu{border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.12);color:#fbbf24}
+.pill.menu .dot{background:#fbbf24}
+.pill.mp{border-color:rgba(96,165,250,0.5);background:rgba(59,130,246,0.12);color:#60a5fa}
+.pill.mp .dot{background:#60a5fa}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--acc-rgb),0.55)}70%{box-shadow:0 0 0 8px rgba(var(--acc-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--acc-rgb),0)}}
+.safety{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 16px;border-radius:13px;background:linear-gradient(90deg,rgba(239,68,68,0.18),rgba(239,68,68,0.07));border:1px solid rgba(239,68,68,0.45);color:#fecaca;font-weight:700;font-size:13.5px}
+.safety svg{width:20px;height:20px;flex:none;color:#f87171}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.stat{position:relative;overflow:hidden;padding:14px 16px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);opacity:.8}
+.stat .k{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.stat .v{margin-top:6px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#f3f6fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v small{font-size:13px;color:var(--mut)}
+.bar{margin-top:9px;height:6px;border-radius:99px;background:rgba(255,255,255,0.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),rgba(var(--acc-rgb),0.55));transition:width .35s ease}
+main,.gridmain{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent 40%),var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2)}
+.card.wide{grid-column:1/-1}
+.card h2{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:1.6px;color:#dbe3ee;font-weight:800}
+.card h2 svg{width:17px;height:17px;color:var(--acc)}
+.card h2 .hint{margin-left:auto;font-size:11px;letter-spacing:.4px;color:var(--mut);text-transform:none;font-weight:600}
+button{font-family:inherit;background:#1a2333;color:var(--txt);border:1px solid var(--line2);border-radius:10px;padding:9px 13px;margin:0;cursor:pointer;font-size:13.5px;font-weight:600;transition:border-color .15s,background .15s,transform .08s,box-shadow .2s}
+button:hover{border-color:rgba(var(--acc-rgb),0.6);background:#1f2a3d}
+button:active{transform:scale(0.97)}
+button.primary{background:linear-gradient(135deg,var(--acc),rgba(var(--acc-rgb),0.75));border-color:transparent;color:#04110b;font-weight:800;box-shadow:0 6px 18px rgba(var(--acc-rgb),0.25)}
+button.primary:hover{filter:brightness(1.08)}
+button.danger{background:linear-gradient(135deg,#ef4444,#b91c1c);border-color:transparent;color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(239,68,68,0.28)}
+button.danger:hover{filter:brightness(1.08);background:linear-gradient(135deg,#ef4444,#b91c1c)}
+button.on,button.spd.on,button.active{background:rgba(var(--acc-rgb),0.16);border-color:var(--acc);color:#fff;box-shadow:0 0 0 1px rgba(var(--acc-rgb),0.35),0 0 18px rgba(var(--acc-rgb),0.22)}
+input,select{background:var(--card2);color:var(--txt);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;margin:0;font-size:13.5px;font-family:var(--mono);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(var(--acc-rgb),0.18)}
+input[type=range]{accent-color:var(--acc);padding:0;background:transparent;border:0;flex:1;min-width:120px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.row .lbl{color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:.4px}
+.toggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}
+button.tg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:50px;padding:10px 12px 10px 14px;border-radius:12px;background:var(--card2)}
+button.tg::after{content:"";flex:none;width:38px;height:22px;border-radius:99px;background:#2a3446;border:1px solid var(--line2);transition:background .2s,border-color .2s}
+button.tg::before{content:"";position:absolute;right:31px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#9aa6b8;transition:transform .2s,background .2s;z-index:1}
+button.tg.on::after,button.tg.active::after{background:var(--acc);border-color:var(--acc)}
+button.tg.on::before,button.tg.active::before{transform:translateX(17px);background:#fff}
+button.tg.on,button.tg.active{background:linear-gradient(135deg,rgba(var(--acc-rgb),0.16),rgba(var(--acc-rgb),0.04));border-color:rgba(var(--acc-rgb),0.7)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+button.pillbtn,button.spd,button.chip{border-radius:999px;padding:8px 15px;font-family:var(--mono);font-weight:700}
+.kv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px;color:#c3cedb;white-space:pre-wrap;line-height:1.55}
+.detail{margin-top:10px;padding:9px 11px;border-radius:10px;background:rgba(0,0,0,0.22);border:1px solid var(--line)}
+.detail:empty{display:none}
+.msg{min-height:18px;margin-top:8px;font-size:13px;font-weight:600}.err{color:#f87171}.ok{color:var(--acc)}
+.sub,small{color:var(--mut);font-size:12.5px;line-height:1.5}
+small{display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-family:var(--mono)}td,th{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+td button{padding:5px 10px;font-size:12.5px;margin-right:4px}
+.scroll{max-height:240px;overflow:auto;margin-top:8px}
+.logbox{max-height:220px;overflow:auto;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.28);border:1px solid var(--line)}
+details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;font-size:12.5px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800;color:#dbe3ee}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .2s}
+details.card[open] summary::after{transform:rotate(180deg)}
+details.card .logbox{margin-top:12px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,12px);background:#151d2c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,0.55);border:1px solid var(--line2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.ok{border-color:rgba(var(--acc-rgb),0.7)}
+#toast.err{border-color:rgba(239,68,68,0.75)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#26324a;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+@media (max-width:640px){.wrap{padding:12px}.brand{width:100%}}
+
+button.primary{color:#03131c}
+.section-title{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.6px;color:#dbe3ee;margin:20px 0 10px 2px}
+.section-title::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(var(--acc-rgb),0.8)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.toggle-btn{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:92px;padding:14px 58px 13px 15px;border-radius:14px;cursor:pointer;text-align:left;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent 40%),var(--card);border:1px solid var(--line);color:var(--txt)}
+.toggle-btn::after{content:"";position:absolute;right:14px;top:16px;width:38px;height:22px;border-radius:99px;background:#2a3446;border:1px solid var(--line2);transition:background .2s}
+.toggle-btn::before{content:"";position:absolute;right:33px;top:19px;width:16px;height:16px;border-radius:50%;background:#9aa6b8;transition:transform .2s,background .2s;z-index:1}
+.toggle-btn .lbl{font-size:14.5px;font-weight:700;line-height:1.25}
+.toggle-btn .sub{font-size:12px;color:var(--mut);margin-top:4px}
+.toggle-btn .state{margin-top:9px;font-size:11px;font-weight:800;letter-spacing:.8px;padding:2px 9px;border-radius:6px;background:#212938;color:var(--mut)}
+.toggle-btn.active{background:linear-gradient(145deg,rgba(var(--acc-rgb),0.20),rgba(17,24,39,0.95));border-color:var(--acc);box-shadow:0 0 18px rgba(var(--acc-rgb),0.25)}
+.toggle-btn.active::after{background:var(--acc);border-color:var(--acc)}
+.toggle-btn.active::before{transform:translateX(17px);background:#fff}
+.toggle-btn.active .state{background:var(--acc);color:#03131c}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{padding:9px 15px;border-radius:999px;border:1px solid var(--line2);background:#1a2333;color:var(--txt);font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--mono)}
+.chip.active{background:var(--acc);color:#03131c;border-color:var(--acc);box-shadow:0 0 16px rgba(var(--acc-rgb),0.35)}
+.pts-input{width:135px;padding:9px 12px;border-radius:10px;font-weight:700}
+.banner{display:none;padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:13.5px;font-weight:600}
+.banner.warn{display:block;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#fde68a}
+.banner.err{display:block;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#fecaca}
+.note{margin:-4px 0 14px;color:var(--mut);font-size:12.5px}
+:root{--acc:#38bdf8;--acc-rgb:56,189,248}
+details.card summary svg{width:17px;height:17px;color:var(--acc);flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><path d="M8 20v-2h8v2M12 2a8 8 0 0 0-8 8v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3a8 8 0 0 0-8-8z"/></svg></div><div class="title-wrap">
+      <h1>BLACK OPS II <span>&mdash;</span> PS5 PRO TRAINER</h1>
+      <div class="badges"><span class="badge acc">PPSA34502</span><span class="badge">v01.011.000</span><span class="badge">PS5 Pro 14.42</span><span class="badge">Web :8760</span><span class="badge">ps5debug-NG :744</span></div>
+      <div class="sub" id="ps5Info" style="margin-top:6px">PPSA34502 &bull; Connecting...</div>
+    </div></div>
+    <div class="conn-controls badges">
+      <span class="badge off pill" id="modeBadge"><span class="dot"></span>Disconnected</span>
+      <span class="badge" id="matchBadge">Lobby</span>
+      <button class="primary" onclick="connectTrainer()">Connect</button>
+      <button class="danger" onclick="disconnectTrainer()">Disconnect</button>
+    </div>
+  </header>
+  <div class="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Always click Disconnect and close this trainer before closing or switching games on the PS5.</span></div>
+  <div class="note" id="pauseNote" style="display:none">Polling paused by Disconnect. Cheats were reset to their original values. Close this trainer window before closing or switching games, or click Connect to resume.</div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Dvars</div><div class="v" id="dvarCount">0</div></div>
+    <div class="stat"><div class="k">Health</div><div class="v" id="hpVal">&mdash;</div></div>
+    <div class="stat"><div class="k">Points</div><div class="v" id="ptsVal">&mdash;</div></div>
+    <div class="stat"><div class="k">FOV / Timescale</div><div class="v" id="fovTs">&mdash;</div></div>
+  </div>
+  <div class="toolbar row" style="margin-bottom:6px">
+    <button onclick="apiPost('/api/rescan', {})">Re-Scan</button>
+    <button onclick="apiPost('/api/reset', {})">Reset All</button>
+  </div>
+
+  <div id="banner" class="banner"></div>
+
+  <div class="section-title">Zombies Match Cheats (Spawn Into Match First)</div>
+  <div class="grid">
+    <button class="toggle-btn" id="btn-god_mode" onclick="toggle('god_mode')">
+      <div><div class="lbl">God Mode</div><div class="sub">Player-only health lock (999,999)</div></div>
+      <span class="state">OFF</span>
+    </button>
+  </div>
+  <div class="panel" style="margin-top:10px">
+    <button class="chip" onclick="setPoints(50000)">50,000 Points</button>
+    <button class="chip" onclick="setPoints(999999)">999,999 Points</button>
+    <input class="pts-input" id="customPts" type="number" min="0" max="9999999" value="100000" placeholder="Custom pts">
+    <button class="chip" onclick="setPoints(parseInt(document.getElementById('customPts').value || '50000', 10))">Set Points</button>
+  </div>
+
+  <div class="section-title">Combat &amp; Movement</div>
+  <div class="grid">
+    <button class="toggle-btn" id="btn-infinite_ammo" onclick="toggle('infinite_ammo')">
+      <div><div class="lbl">Infinite Ammo</div><div class="sub">player_sustainAmmo</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-unlimited_sprint" onclick="toggle('unlimited_sprint')">
+      <div><div class="lbl">Unlimited Sprint</div><div class="sub">Never run out of stamina</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-super_speed" onclick="toggle('super_speed')">
+      <div><div class="lbl">Super Speed (2x)</div><div class="sub">g_speed 380 + sprint 2.5x</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-super_jump" onclick="toggle('super_jump')">
+      <div><div class="lbl">Super Jump</div><div class="sub">High jump + No Fall Damage</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-big_clips" onclick="toggle('big_clips')">
+      <div><div class="lbl">5x Clip Size</div><div class="sub">5x magazine multiplier</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-super_melee" onclick="toggle('super_melee')">
+      <div><div class="lbl">Super Melee</div><div class="sub">500 knife lunge range</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-fast_perks" onclick="toggle('fast_perks')">
+      <div><div class="lbl">Super Perks</div><div class="sub">Rapid fire, instant reload, tight spread</div></div>
+      <span class="state">OFF</span>
+    </button>
+  </div>
+
+  <div class="section-title">Zombies AI &amp; Visuals</div>
+  <div class="grid">
+    <button class="toggle-btn" id="btn-freeze_zombies" onclick="toggle('freeze_zombies')">
+      <div><div class="lbl">Freeze Zombies</div><div class="sub">Disable AI (g_ai 0)</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-no_spawns" onclick="toggle('no_spawns')">
+      <div><div class="lbl">No Zombie Spawns</div><div class="sub">ai_disableSpawn 1</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-third_person" onclick="toggle('third_person')">
+      <div><div class="lbl">Third Person</div><div class="sub">cg_thirdPerson 1</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-no_fog" onclick="toggle('no_fog')">
+      <div><div class="lbl">No Fog</div><div class="sub">Clear map visibility</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-promod" onclick="toggle('promod')">
+      <div><div class="lbl">Pro Mod</div><div class="sub">Gun position + No bob</div></div>
+      <span class="state">OFF</span>
+    </button>
+  </div>
+
+  <div id="mpExclusives" style="display:none">
+  <div class="section-title">Multiplayer Exclusives</div>
+  <div class="grid">
+    <button class="toggle-btn" id="btn-mp_uav" onclick="toggle('mp_uav')">
+      <div><div class="lbl">Always-On UAV / Radar</div><div class="sub">g_compassShowEnemies</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_enemy_names" onclick="toggle('mp_enemy_names')">
+      <div><div class="lbl">Enemy Names Through Walls</div><div class="sub">Draw names through walls</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_aim_assist" onclick="toggle('mp_aim_assist')">
+      <div><div class="lbl">Stronger Aim Assist / Lock-On</div><div class="sub">Wider lock-on and autoaim</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_no_recoil" onclick="toggle('mp_no_recoil')">
+      <div><div class="lbl">No Recoil Kick &amp; Jump Accuracy</div><div class="sub">No view kick, no jump spread</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_low_gravity" onclick="toggle('mp_low_gravity')">
+      <div><div class="lbl">Low Gravity</div><div class="sub">bg_gravity 250</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_knockback" onclick="toggle('mp_knockback')">
+      <div><div class="lbl">Super Knockback</div><div class="sub">g_knockback 10000</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_fast_handling" onclick="toggle('mp_fast_handling')">
+      <div><div class="lbl">Fast Handling &amp; Wallbangs</div><div class="sub">ADS, swap, penetration</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_sniper_breath" onclick="toggle('mp_sniper_breath')">
+      <div><div class="lbl">Infinite Sniper Breath</div><div class="sub">Hold breath longer</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_no_bot_grenades" onclick="toggle('mp_no_bot_grenades')">
+      <div><div class="lbl">Disable Bot Grenades</div><div class="sub">bot_AllowGrenades 0</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_fullbright" onclick="toggle('mp_fullbright')">
+      <div><div class="lbl">Fullbright Visibility</div><div class="sub">r_fullbright 1</div></div>
+      <span class="state">OFF</span>
+    </button>
+    <button class="toggle-btn" id="btn-mp_fps" onclick="toggle('mp_fps')">
+      <div><div class="lbl">FPS Counter</div><div class="sub">cg_drawFPS 1</div></div>
+      <span class="state">OFF</span>
+    </button>
+  </div>
+  </div>
+
+  <div class="section-title">Field of View (FOV)</div>
+  <div class="panel" id="fovPanel">
+    <button class="chip" data-fov="65" onclick="setFov(65)">65</button>
+    <button class="chip" data-fov="80" onclick="setFov(80)">80</button>
+    <button class="chip" data-fov="90" onclick="setFov(90)">90</button>
+    <button class="chip" data-fov="95" onclick="setFov(95)">95</button>
+    <button class="chip" data-fov="100" onclick="setFov(100)">100</button>
+    <button class="chip" data-fov="110" onclick="setFov(110)">110</button>
+    <button class="chip" data-fov="120" onclick="setFov(120)">120</button>
+  </div>
+
+  <div class="section-title">Game Speed (Timescale)</div>
+  <div class="panel" id="tsPanel">
+    <button class="chip" data-ts="0.5" onclick="setTimescale(0.5)">0.5x Slow</button>
+    <button class="chip" data-ts="1" onclick="setTimescale(1.0)">1.0x Normal</button>
+    <button class="chip" data-ts="1.5" onclick="setTimescale(1.5)">1.5x Fast</button>
+    <button class="chip" data-ts="2" onclick="setTimescale(2.0)">2.0x Turbo</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+let currentStatus = null;
+let toastTimer = null;
+let paused = false;
+let lastSeenAutoResetCount = null;
+
+function showToast(msg, kind = 'ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show ' + kind;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = ''; }, 2600);
+}
+
+function render(st) {
+  currentStatus = st;
+  if (st && st.autoResetCount !== undefined) {
+    const arc = Number(st.autoResetCount || 0);
+    if (lastSeenAutoResetCount === null) {
+      lastSeenAutoResetCount = arc;
+    } else if (arc > lastSeenAutoResetCount) {
+      lastSeenAutoResetCount = arc;
+      showToast(st.lastAutoReset || 'Left match — toggles reset', 'ok');
+    }
+  }
+  document.getElementById('ps5Info').textContent =
+    'PPSA34502 • ' + st.ps5 + (st.process ? ' • ' + st.process + ' (PID ' + st.pid + ')' : '');
+  document.getElementById('dvarCount').textContent = st.dvarsFound ?? 0;
+  document.getElementById('hpVal').textContent = st.health !== null && st.health !== undefined ? st.health.toLocaleString() : '—';
+  document.getElementById('ptsVal').textContent = st.points !== null && st.points !== undefined ? st.points.toLocaleString() : '—';
+  const fov = st.fov !== null && st.fov !== undefined ? Number(st.fov).toFixed(0) : '—';
+  const ts = st.timescale !== null && st.timescale !== undefined ? Number(st.timescale).toFixed(2) + 'x' : '—';
+  document.getElementById('fovTs').textContent = fov + ' / ' + ts;
+
+  const mb = document.getElementById('modeBadge');
+  if (paused) {
+    mb.innerHTML = '<span class="dot"></span>Disconnected';
+    mb.className = 'badge off pill';
+  } else {
+    mb.innerHTML = '<span class="dot"></span>' + (st.connected ? ('Connected · ' + (st.mode || 'BO2') + (st.pid ? ' (PID ' + st.pid + ')' : '')) : 'Not Connected');
+    mb.className = 'badge pill ' + (
+      st.mode === 'Zombies' ? 'zm' :
+      st.mode === 'Multiplayer' ? 'mp' :
+      st.mode === 'Main Menu' ? 'menu' : 'off'
+    );
+  }
+
+  const matchB = document.getElementById('matchBadge');
+  matchB.textContent = st.inMatch ? 'In Match' : 'Not spawned';
+  matchB.className = 'badge ' + (st.inMatch ? 'zm' : '');
+
+  const banner = document.getElementById('banner');
+  if (st.error) {
+    banner.textContent = st.error;
+    banner.className = 'banner err';
+  } else if (st.mode === 'Main Menu') {
+    banner.textContent = 'BO2 is on the Main Menu (eboot.bin). Enter Zombies or Multiplayer to enable cheats.';
+    banner.className = 'banner warn';
+  } else if (!st.connected) {
+    banner.textContent = 'Waiting for Black Ops II (PPSA34502) on PS5 Pro...';
+    banner.className = 'banner warn';
+  } else {
+    banner.className = 'banner';
+  }
+
+  const mpBox = document.getElementById('mpExclusives');
+  if (mpBox) mpBox.style.display = st.mode === 'Multiplayer' ? '' : 'none';
+
+  const toggles = st.toggles || {};
+  for (const [id, on] of Object.entries(toggles)) {
+    const btn = document.getElementById('btn-' + id);
+    if (!btn) continue;
+    btn.classList.toggle('active', !!on);
+    const s = btn.querySelector('.state');
+    if (s) s.textContent = on ? 'ON' : 'OFF';
+  }
+
+  document.querySelectorAll('#fovPanel .chip').forEach(c => {
+    const v = parseFloat(c.dataset.fov);
+    c.classList.toggle('active', st.fov !== null && Math.abs(st.fov - v) < 0.5);
+  });
+  document.querySelectorAll('#tsPanel .chip').forEach(c => {
+    const v = parseFloat(c.dataset.ts);
+    c.classList.toggle('active', st.timescale !== null && Math.abs(st.timescale - v) < 0.05);
+  });
+}
+
+async function apiPost(url, body) {
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok || data.ok === false) {
+      showToast(data.error || 'Action failed', 'err');
+    } else {
+      if (data.status) render(data.status);
+      showToast('Applied!', 'ok');
+    }
+    return data;
+  } catch (e) {
+    showToast('Server error: ' + e.message, 'err');
+  }
+}
+
+function toggle(id) {
+  const cur = currentStatus && currentStatus.toggles ? !!currentStatus.toggles[id] : false;
+  apiPost('/api/toggle', { id, enabled: !cur });
+}
+
+function setFov(v) { apiPost('/api/fov', { value: v }); }
+function setTimescale(v) { apiPost('/api/timescale', { value: v }); }
+function setPoints(v) { apiPost('/api/points', { value: v }); }
+
+async function disconnectTrainer() {
+  paused = true;
+  document.getElementById('pauseNote').style.display = 'block';
+  await apiPost('/api/reset', {});
+  const mb = document.getElementById('modeBadge');
+  mb.innerHTML = '<span class="dot"></span>Disconnected';
+  mb.className = 'badge off pill';
+  showToast('Cheats reset. Close this trainer before switching games.', 'ok');
+}
+
+async function connectTrainer() {
+  paused = false;
+  document.getElementById('pauseNote').style.display = 'none';
+  await apiPost('/api/rescan', {});
+  poll();
+}
+
+async function poll() {
+  if (paused) return;
+  try {
+    const res = await fetch('/api/status');
+    const st = await res.json();
+    render(st);
+  } catch (e) {
+    document.getElementById('modeBadge').textContent = 'Server Offline';
+    document.getElementById('modeBadge').className = 'badge off pill';
+  }
+}
+
+poll();
+setInterval(poll, 2500);
+</script>
+</body>
+</html>

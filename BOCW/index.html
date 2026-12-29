@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Ops Cold War PS5 Trainer</title>
+<style>
+:root{--acc:#ef4444;--acc-rgb:239,68,68}
+:root{--bg:#080c14;--card:#111827;--card2:#0d1422;--line:rgba(255,255,255,0.08);--line2:rgba(255,255,255,0.14);--txt:#e8eef7;--mut:#8b98ab;--acc:#10b981;--acc-rgb:16,185,129;--red:#ef4444;--mono:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(1100px 420px at 12% -8%,rgba(var(--acc-rgb),0.20),transparent 62%),radial-gradient(800px 380px at 100% 0%,rgba(var(--acc-rgb),0.07),transparent 60%),var(--bg);color:var(--txt);font-family:"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:14px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 40px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,0.045),rgba(255,255,255,0.015));border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,0.35)}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto}
+.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(var(--acc-rgb),0.35),rgba(var(--acc-rgb),0.08));border:1px solid rgba(var(--acc-rgb),0.45);color:var(--acc);box-shadow:0 0 24px rgba(var(--acc-rgb),0.25)}
+.logo svg{width:24px;height:24px}
+h1{margin:0;font-size:21px;letter-spacing:1.6px;font-weight:800}
+h1 span{color:var(--acc)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.badge{font-size:11px;font-weight:700;letter-spacing:.6px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid var(--line);color:#b8c3d3;text-transform:uppercase}
+.badge.acc{color:var(--acc);border-color:rgba(var(--acc-rgb),0.4);background:rgba(var(--acc-rgb),0.10)}
+.conn-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.field{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:0 10px;height:38px}
+.field label{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.field input{background:transparent;border:0;outline:0;color:var(--txt);font-family:var(--mono);font-size:13px;padding:0;margin:0;width:120px}
+.field.small input{width:52px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;font-weight:700;font-size:12.5px;letter-spacing:.4px;border:1px solid rgba(239,68,68,0.4);background:rgba(239,68,68,0.10);color:#fca5a5;white-space:nowrap}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,0.6)}
+.pill.live,.pill.zm,.pill.mp,.pill.menu{border-color:rgba(var(--acc-rgb),0.5);background:rgba(var(--acc-rgb),0.12);color:var(--acc)}
+.pill.live .dot,.pill.zm .dot,.pill.mp .dot,.pill.menu .dot{background:var(--acc);animation:pulse 1.8s infinite}
+.pill.menu{border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.12);color:#fbbf24}
+.pill.menu .dot{background:#fbbf24}
+.pill.mp{border-color:rgba(96,165,250,0.5);background:rgba(59,130,246,0.12);color:#60a5fa}
+.pill.mp .dot{background:#60a5fa}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--acc-rgb),0.55)}70%{box-shadow:0 0 0 8px rgba(var(--acc-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--acc-rgb),0)}}
+.safety{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 16px;border-radius:13px;background:linear-gradient(90deg,rgba(239,68,68,0.18),rgba(239,68,68,0.07));border:1px solid rgba(239,68,68,0.45);color:#fecaca;font-weight:700;font-size:13.5px}
+.safety svg{width:20px;height:20px;flex:none;color:#f87171}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.stat{position:relative;overflow:hidden;padding:14px 16px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);opacity:.8}
+.stat .k{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.stat .v{margin-top:6px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#f3f6fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v small{font-size:13px;color:var(--mut)}
+.bar{margin-top:9px;height:6px;border-radius:99px;background:rgba(255,255,255,0.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),rgba(var(--acc-rgb),0.55));transition:width .35s ease}
+main,.gridmain{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent 40%),var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2)}
+.card.wide{grid-column:1/-1}
+.card h2{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:1.6px;color:#dbe3ee;font-weight:800}
+.card h2 svg{width:17px;height:17px;color:var(--acc)}
+.card h2 .hint{margin-left:auto;font-size:11px;letter-spacing:.4px;color:var(--mut);text-transform:none;font-weight:600}
+button{font-family:inherit;background:#1a2333;color:var(--txt);border:1px solid var(--line2);border-radius:10px;padding:9px 13px;margin:0;cursor:pointer;font-size:13.5px;font-weight:600;transition:border-color .15s,background .15s,transform .08s,box-shadow .2s}
+button:hover{border-color:rgba(var(--acc-rgb),0.6);background:#1f2a3d}
+button:active{transform:scale(0.97)}
+button.primary{background:linear-gradient(135deg,var(--acc),rgba(var(--acc-rgb),0.75));border-color:transparent;color:#04110b;font-weight:800;box-shadow:0 6px 18px rgba(var(--acc-rgb),0.25)}
+button.primary:hover{filter:brightness(1.08)}
+button.danger{background:linear-gradient(135deg,#ef4444,#b91c1c);border-color:transparent;color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(239,68,68,0.28)}
+button.danger:hover{filter:brightness(1.08);background:linear-gradient(135deg,#ef4444,#b91c1c)}
+button.on,button.spd.on,button.active{background:rgba(var(--acc-rgb),0.16);border-color:var(--acc);color:#fff;box-shadow:0 0 0 1px rgba(var(--acc-rgb),0.35),0 0 18px rgba(var(--acc-rgb),0.22)}
+input,select{background:var(--card2);color:var(--txt);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;margin:0;font-size:13.5px;font-family:var(--mono);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(var(--acc-rgb),0.18)}
+input[type=range]{accent-color:var(--acc);padding:0;background:transparent;border:0;flex:1;min-width:120px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.row .lbl{color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:.4px}
+.toggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}
+button.tg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:50px;padding:10px 12px 10px 14px;border-radius:12px;background:var(--card2)}
+button.tg::after{content:"";flex:none;width:38px;height:22px;border-radius:99px;background:#2a3446;border:1px solid var(--line2);transition:background .2s,border-color .2s}
+button.tg::before{content:"";position:absolute;right:31px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#9aa6b8;transition:transform .2s,background .2s;z-index:1}
+button.tg.on::after,button.tg.active::after{background:var(--acc);border-color:var(--acc)}
+button.tg.on::before,button.tg.active::before{transform:translateX(17px);background:#fff}
+button.tg.on,button.tg.active{background:linear-gradient(135deg,rgba(var(--acc-rgb),0.16),rgba(var(--acc-rgb),0.04));border-color:rgba(var(--acc-rgb),0.7)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+button.pillbtn,button.spd,button.chip{border-radius:999px;padding:8px 15px;font-family:var(--mono);font-weight:700}
+.kv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px;color:#c3cedb;white-space:pre-wrap;line-height:1.55}
+.detail{margin-top:10px;padding:9px 11px;border-radius:10px;background:rgba(0,0,0,0.22);border:1px solid var(--line)}
+.detail:empty{display:none}
+.msg{min-height:18px;margin-top:8px;font-size:13px;font-weight:600}.err{color:#f87171}.ok{color:var(--acc)}
+.sub,small{color:var(--mut);font-size:12.5px;line-height:1.5}
+small{display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-family:var(--mono)}td,th{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+td button{padding:5px 10px;font-size:12.5px;margin-right:4px}
+.scroll{max-height:240px;overflow:auto;margin-top:8px}
+.logbox{max-height:220px;overflow:auto;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.28);border:1px solid var(--line)}
+details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;font-size:12.5px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800;color:#dbe3ee}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .2s}
+details.card[open] summary::after{transform:rotate(180deg)}
+details.card .logbox{margin-top:12px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,12px);background:#151d2c;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,0.55);border:1px solid var(--line2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.ok{border-color:rgba(var(--acc-rgb),0.7)}
+#toast.err{border-color:rgba(239,68,68,0.75)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#26324a;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+@media (max-width:640px){.wrap{padding:12px}.brand{width:100%}}
+
+button.primary{color:#fff}
+:root{--acc:#ef4444;--acc-rgb:239,68,68}
+details.card summary svg{width:17px;height:17px;color:var(--acc);flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><path d="M8 20v-2h8v2M12 2a8 8 0 0 0-8 8v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3a8 8 0 0 0-8-8z"/></svg></div><div>
+    <h1>BLACK OPS <span>COLD WAR</span> ZOMBIES TRAINER</h1>
+    <div class="badges"><span class="badge acc">PPSA02050</span><span class="badge">v01.042.000</span><span class="badge">PS5 Pro 14.42</span><span class="badge">Web :8762</span><span class="badge">ps5debug-NG :744</span><span class="badge">offline Zombies only</span></div>
+  </div></div>
+  <div class="conn-controls">
+    <span class="pill" id="statusPill"><span class="dot"></span><span id="statusText">Not connected</span></span>
+    <div class="field"><label for="ip">PS5 IP</label><input id="ip" value="192.168.1.100" size="15"></div>
+    <div class="field small"><label for="port">Port</label><input id="port" value="744" size="5"></div>
+    <button class="primary" onclick="connect()">Connect</button>
+    <button class="danger" onclick="disconnect()">Disconnect</button>
+  </div>
+</header>
+<div class="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Always click Disconnect and close this trainer before closing or switching games on the PS5.</span></div>
+<div class="stats" id="status">
+  <div class="stat"><div class="k">Player</div><div class="v" id="s_name">-</div></div>
+  <div class="stat"><div class="k">Health</div><div class="v" id="s_health">-</div><div class="bar"><i id="s_hbar"></i></div></div>
+  <div class="stat"><div class="k">Points (Essence)</div><div class="v" id="s_points">-</div></div>
+  <div class="stat"><div class="k">Run Speed</div><div class="v" id="s_speed">-</div></div>
+  <div class="stat"><div class="k">Position</div><div class="v" id="s_pos" style="font-size:14px">-</div></div>
+</div>
+<main>
+<section class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Connection</h2>
+<div id="conn" class="kv detail">Not connected</div>
+<div id="msg" class="msg"></div></section>
+
+<section class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Player</h2>
+<div class="toggles"><button class="tg" id="god" onclick="toggle('god','/api/god')">God Mode</button><button class="tg" id="infhealth" onclick="toggle('infhealth','/api/infhealth')">Infinite Health</button></div>
+<div class="row"><button onclick="api('/api/heal')">Full Heal</button></div>
+<div class="row"><span class="lbl">Run Speed</span></div>
+<div class="row pills">
+<button class="spd" data-v="1" onclick="speed(1.0)">1.0x</button>
+<button class="spd" data-v="1.5" onclick="speed(1.5)">1.5x</button>
+<button class="spd" data-v="2" onclick="speed(2.0)">2.0x</button>
+<button class="spd" data-v="3" onclick="speed(3.0)">3.0x</button></div>
+<div id="pdetail" class="kv detail"></div></section>
+
+<section class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Weapons</h2>
+<div class="toggles"><button class="tg" id="ammo" onclick="toggle('ammo','/api/ammo')">Infinite Ammo</button></div>
+<div id="ammodetail" class="kv detail">Ammo: -</div>
+<small>Tops up active ammo slots only. Empty (0) slots are never changed.</small></section>
+
+<section class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg> Points (Essence)</h2>
+<div class="row pills"><button class="pillbtn" onclick="api('/api/points/add',{amount:10000})">+10,000</button><button class="pillbtn" onclick="api('/api/points/add',{amount:50000})">+50,000</button><button class="pillbtn" onclick="api('/api/points/add',{amount:100000})">+100,000</button></div>
+<div class="row"><span class="lbl">Set Points</span><input id="pts" type="number" min="0" max="9999999" value="50000" size="10"><button class="primary" onclick="api('/api/points/set',{value:+$('pts').value})">Set</button></div>
+<small>Clamped to 0 - 9,999,999.</small></section>
+
+<section class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><path d="M8 20v-2h8v2M12 2a8 8 0 0 0-8 8v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3a8 8 0 0 0-8-8z"/></svg> Zombies</h2>
+<div class="toggles"><button class="tg" id="oneshot" onclick="toggle('oneshot','/api/oneshot')">One-Shot Zombies</button></div>
+<div id="zs" class="kv detail"></div>
+<small>Sets active zombies (entity slots 4-96) to 1 health. Player slots 0-3 are never touched.</small></section>
+
+<section class="card"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Teleport &amp; Custom Saved Spots</h2>
+<div class="row"><button onclick="fillPos()">Use current position</button></div>
+<div class="row"><span class="lbl">X</span><input id="tx" size="8"> <span class="lbl">Y</span><input id="ty" size="8"> <span class="lbl">Z</span><input id="tz" size="8"><button class="primary" onclick="tp()">Teleport</button></div>
+<div class="row"><span class="lbl">Name</span><input id="spotname" maxlength="40" size="18" placeholder="e.g. Power room"><button onclick="saveSpot()">Save current spot</button></div>
+<table id="spots"><tbody></tbody></table></section>
+
+<details class="card wide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Activity Log</summary><div id="log" class="kv logbox"></div></details>
+</main>
+</div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let state={};
+let toastTimer=null;
+let lastSeenAutoResetCount=null;
+function showToast(t,kind){toast(t,kind!=='err')
+}
+function toast(t,ok){const el=$('toast');el.textContent=t;el.className='show '+(ok?'ok':'err');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.className=''},2800)}
+function msg(t,ok){const m=$('msg');m.textContent=t;m.className='msg '+(ok?'ok':'err');toast(t,ok)}
+function setPill(on,text){$('statusPill').className='pill'+(on?' live':'');$('statusText').textContent=text}
+function setTG(el,on){if(el)el.className='tg'+(on?' on':'')}
+async function api(path,body){try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});const j=await r.json();
+if(j.ok){msg(path.replace('/api/','')+' ok',true)}else{msg(j.error||'failed',false)}await refresh();return j}catch(e){msg(String(e),false)}}
+function connect(){return api('/api/connect',{ip:$('ip').value,port:+$('port').value})}
+function disconnect(){return api('/api/disconnect')}
+function toggle(name,path){const on=!(state.toggles&&state.toggles[name]);return api(path,{on})}
+function speed(v){return api('/api/speed',{value:v})}
+function fillPos(){const p=state.player&&state.player.pos;if(p){$('tx').value=p[0];$('ty').value=p[1];$('tz').value=p[2]}}
+function tp(){return api('/api/teleport',{x:+$('tx').value,y:+$('ty').value,z:+$('tz').value})}
+async function saveSpot(){await api('/api/teleports/save',{name:$('spotname').value});$('spotname').value=''}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSpots(spots){const tb=$('spots').querySelector('tbody');
+tb.innerHTML=(spots||[]).map((s,i)=>'<tr><td>'+esc(s.name)+'</td><td>'+[s.x,s.y,s.z].join(', ')+'</td><td><button data-i="'+i+'" class="go">Go</button><button data-i="'+i+'" class="del">Delete</button></td></tr>').join('')||'<tr><td><small>No saved spots yet</small></td></tr>';
+tb.querySelectorAll('button.go').forEach(b=>b.onclick=()=>api('/api/teleports/go',{name:spots[+b.dataset.i].name}));
+tb.querySelectorAll('button.del').forEach(b=>b.onclick=()=>api('/api/teleports/delete',{name:spots[+b.dataset.i].name}))}
+async function refresh(){try{const r=await fetch('/api/state');state=await r.json()}catch(e){return}
+if(state&&state.autoResetCount!==undefined){const arc=Number(state.autoResetCount||0);if(lastSeenAutoResetCount===null){lastSeenAutoResetCount=arc}else if(arc>lastSeenAutoResetCount){lastSeenAutoResetCount=arc;showToast(state.lastAutoReset||'Left match — toggles reset','ok')}}
+const p=state.player;
+$('conn').textContent=state.connected?('Connected | Cold War PID '+(state.pid??'none')+' | title '+(state.titleId||'?')+' | eboot base '+(state.ebootBase||'?')):'Not connected';
+setPill(!!state.connected,state.connected?'Connected':'Not connected');
+$('s_name').textContent=p?(p.name||'(no name)'):'-';
+$('s_health').textContent=p?(p.health+' / '+p.maxHealth):'-';
+$('s_hbar').style.width=(p&&p.maxHealth>0?Math.max(0,Math.min(100,100*p.health/p.maxHealth)):0)+'%';
+$('s_points').textContent=p?(p.points==null?'-':Number(p.points).toLocaleString()):'-';
+$('s_speed').textContent=p?(p.runSpeed+'x'):'-';
+$('s_pos').textContent=p&&p.pos?('('+p.pos.join(', ')+')'):'-';
+if(state.playerError)$('conn').textContent+=' | '+state.playerError;
+$('pdetail').textContent=p?('God byte '+p.godByte+' ('+(p.godOn?'on':'off')+')\nEntity '+p.entity+' | Client '+p.client+' ('+p.clientSource+')'):'';
+$('ammodetail').textContent=p&&p.ammo?('Clip 1 '+p.ammo.clip1+' | Reserve 1 '+p.ammo.reserve1+' | Reserve 2 '+p.ammo.reserve2+' | Clip 2 '+p.ammo.clip2+' | Equipment '+p.ammo.equipment):'Ammo: -';
+const t=state.toggles||{};['god','infhealth','ammo','oneshot'].forEach(n=>{setTG($(n),t[n])});
+document.querySelectorAll('button.spd').forEach(b=>{b.className='spd'+(p&&Math.abs(p.runSpeed-(+b.dataset.v))<0.01?' on':'')});
+$('zs').textContent=t.oneshot?('Last pass set '+(state.lastOneshot||0)+' zombies to 1 health'):'';
+renderSpots(state.savedTeleports);
+$('log').textContent=(state.log||[]).join('\n')}
+setInterval(refresh,1500);refresh();
+</script>
+</body>
+</html>

@@ -3,6 +3,13 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/PS5%20FIRMWARE%2014.42-FFD000?style=for-the-badge&labelColor=FFD000&color=FFD000" alt="PS5 FIRMWARE 14.42">
+</p>
+
+> [!IMPORTANT]
+> Tested on PS5 firmware 14.42 only. May work on older firmware, but untested.
+
+<p align="center">
   <img src="https://img.shields.io/badge/platform-PS5-003791?style=for-the-badge" alt="Platform: PS5">
   <img src="https://img.shields.io/badge/firmware-14.42-0070d1?style=for-the-badge" alt="Firmware 14.42">
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
@@ -27,12 +34,12 @@ Use them offline, in single-player, or in a private lobby only. Do not use them 
 
 ## Trainers
 
-| Game | Title ID / version | Folder | Default web port |
-| --- | --- | --- | --- |
-| Black Ops II | PPSA34502 (v01.011.000) | [BO2/](BO2/) | 8760 |
-| Black Ops III | CUSA02624 v01.33 | [BO3/](BO3/) | 8761 |
-| Black Ops Cold War | PPSA02050 v01.042.000 | [BOCW/](BOCW/) | 8762 |
-| GTA V | PPSA01721 | [GTA5/](GTA5/) | 8755 |
+| Game | Title ID / version | Firmware | Folder | Default web port |
+| --- | --- | --- | --- | --- |
+| Black Ops II | PPSA34502 (v01.011.000) | 14.42 | [BO2/](BO2/) | 8760 |
+| Black Ops III | CUSA02624 v01.33 | 14.42 | [BO3/](BO3/) | 8761 |
+| Black Ops Cold War | PPSA02050 v01.042.000 | 14.42 | [BOCW/](BOCW/) | 8762 |
+| GTA V | PPSA01721 | 14.42 | [GTA5/](GTA5/) | 8755 |
 
 ## Screenshots
 
